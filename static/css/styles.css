@@ -1,0 +1,46 @@
+/* Minimal iMessage-like stylesheet (robust) */
+
+:root{
+  --bg: #f0f2f5;
+  --bubble-me: #007aff;
+  --bubble-me-dark: #0063d1;
+  --bubble-other: #e5e5ea;
+  --text-me: #ffffff;
+  --text-other: #000000;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+* { box-sizing: border-box; }
+html,body { height:100%; margin:0; background:var(--bg); color:var(--text-other); }
+.app-shell { max-width:920px; margin:24px auto; height:calc(100vh - 48px); display:flex; flex-direction:column; border-radius:12px; overflow:hidden; background:#fff; border:1px solid rgba(0,0,0,0.04); }
+
+/* Top bar */
+.topbar { height:60px; display:flex; align-items:center; justify-content:space-between; padding:10px 12px; background:linear-gradient(#fafafa,#f2f2f4); border-bottom:1px solid rgba(0,0,0,0.04); }
+.title .name { font-weight:600; font-size:15px; }
+.title .status { font-size:12px; color:rgba(0,0,0,0.45); }
+
+/* Chat area */
+.chat-area { flex:1 1 auto; padding:16px; overflow:auto; background: linear-gradient(#f6f7f9, #ffffff); }
+.chat { display:flex; flex-direction:column; gap:12px; }
+
+/* Message bubbles */
+.msg { max-width:75%; padding:10px 14px; border-radius:16px; word-break:break-word; line-height:1.3; position:relative; }
+.msg.bot { align-self:flex-start; background:var(--bubble-other); color:var(--text-other); border-radius:16px 16px 16px 6px; box-shadow:0 1px 2px rgba(0,0,0,0.03); }
+.msg.user { align-self:flex-end; background:linear-gradient(180deg,var(--bubble-me),var(--bubble-me-dark)); color:var(--text-me); border-radius:16px 16px 6px 16px; box-shadow:0 6px 12px rgba(0,0,0,0.12); }
+
+/* small meta text (optional) */
+.msg .meta { display:block; font-size:11px; color:rgba(0,0,0,0.45); margin-top:8px; }
+
+/* composer */
+.composer { border-top:1px solid rgba(0,0,0,0.04); padding:10px 12px; background:#fff; }
+.controls { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+.input-row { display:flex; gap:8px; align-items:center; }
+textarea#userInput { flex:1 1 auto; min-height:40px; padding:10px 12px; border-radius:16px; border:1px solid rgba(0,0,0,0.06); resize:none; font-size:14px; }
+button.send { background:var(--bubble-me); color:var(--text-me); border:none; padding:10px 12px; border-radius:12px; cursor:pointer; }
+
+/* small screen adjustments */
+@media (max-width:520px) {
+  .app-shell { margin:0; height:100vh; border-radius:0; }
+  .chat { gap:10px; }
+  .msg { max-width:84%; }
+}

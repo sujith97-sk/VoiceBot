@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <script defer src="/static/js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="left">
+        <div class="title">
+          <div class="name">Sujith's Assistant</div>
+          <div class="status">online</div>
+        </div>
+      </div>
+      <div class="right">
+        <button class="info">i</button>
+      </div>
+    </header>
+
+    <main class="chat-area" id="chat-area">
+      <div id="chat" class="chat"></div>
+    </main>
+
+    <footer class="composer">
+      <div class="controls">
+        <select id="lang" title="Language">
+          <option value="auto" selected>Auto</option>
+          <option value="en">English</option>
+          <option value="ta">தமிழ்</option>
+        </select>
+        <button id="micBtn" class="mic">🎤</button>
+        <button id="stopBtn" class="mic stop" disabled>■</button>
+      </div>
+
+      <div class="input-row">
+        <textarea id="userInput" placeholder="Type a message" rows="1"></textarea>
+        <button id="sendBtn" class="send">Send</button>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
